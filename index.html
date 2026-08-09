@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Set Finder — Brickognize → Bricklink</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Set Finder</h1>
+    <p class="muted">Take 1–3 photos of individual LEGO pieces. The app will query Brickognize to identify piece & color IDs, then build a Bricklink "Appears In" URL so you can view sets that contain all pieces.</p>
+
+    <section class="config">
+      <label>Brickognize Endpoint
+        <input id="endpoint" type="url" value="/api/recognize" placeholder="/api/recognize">
+      </label>
+      <label>API Key (Brickognize)
+        <input id="apiKey" type="text" placeholder="Enter Brickognize API key (if required)">
+      </label>
+      <label>API Key Header
+        <select id="apiHeader">
+          <option value="x-api-key">x-api-key (default)</option>
+          <option value="Authorization">Authorization (Bearer &lt;key&gt;)</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="photos" class="photos">
+      <!-- Slots added by JS -->
+    </section>
+
+    <div class="controls">
+      <button id="addPhoto">Add Photo</button>
+      <button id="processAll" class="primary">Process All with Brickognize</button>
+    </div>
+
+    <section id="results" class="results">
+      <!-- JSON / suggestions and Bricklink button -->
+    </section>
+
+    <footer class="footer muted">Mobile-friendly. No data stored on server. You may need to provide a Brickognize API key. If Brickognize blocks browser requests (CORS), run a small proxy or host this page on a server that can proxy requests.</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
