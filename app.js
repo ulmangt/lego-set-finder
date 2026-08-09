@@ -4,33 +4,23 @@ const maxSlots = 3;
 const photosEl = document.getElementById('photos');
 const addPhotoBtn = document.getElementById('addPhoto');
 const processAllBtn = document.getElementById('processAll');
-const endpointInput = document.getElementById('endpoint');
-const apiKeyInput = document.getElementById('apiKey');
-const apiHeaderSelect = document.getElementById('apiHeader');
 const resultsEl = document.getElementById('results');
+const proxyEndpoint = '/api/recognize'; // local proxy endpoint (server adds API key)
 
 let slots = [];
 
-function createSlot(index){
+// Create a slot element for an already-captured file. The slot contains preview, editable part/color fields, and controls.
+function createSlotFromFile(file){
   const slot = document.createElement('div');
   slot.className = 'slot';
-  slot.dataset.index = index;
 
   const preview = document.createElement('img');
   preview.className = 'preview';
   preview.alt = 'Preview';
+  preview.src = URL.createObjectURL(file);
 
   const meta = document.createElement('div');
   meta.className = 'meta';
-
-  const fileLabel = document.createElement('label');
-  fileLabel.textContent = 'Photo (tap to take/choose)';
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.accept = 'image/*';
-  fileInput.capture = 'environment';
-  fileInput.className = 'small';
-  fileLabel.appendChild(fileInput);
 
   const partLabel = document.createElement('label');
   partLabel.textContent = 'Piece ID (Bricklink itemNo)';
@@ -50,13 +40,13 @@ function createSlot(index){
   controls.style.display = 'flex';
   controls.style.gap = '8px';
 
-  const removeBtn = document.createElement('button');
-  removeBtn.className = 'small ghost';
-  removeBtn.textContent = 'Remove';
-
   const retakeBtn = document.createElement('button');
   retakeBtn.className = 'small';
   retakeBtn.textContent = 'Retake';
+
+  const removeBtn = document.createElement('button');
+  removeBtn.className = 'small ghost';
+  removeBtn.textContent = 'Remove';
 
   const status = document.createElement('div');
   status.className = 'muted';
@@ -65,7 +55,6 @@ function createSlot(index){
   controls.appendChild(retakeBtn);
   controls.appendChild(removeBtn);
 
-  meta.appendChild(fileLabel);
   meta.appendChild(partLabel);
   meta.appendChild(colorLabel);
   meta.appendChild(controls);
@@ -74,62 +63,88 @@ function createSlot(index){
   slot.appendChild(preview);
   slot.appendChild(meta);
 
-  // state
-  const entry = {slot, preview, fileInput, partInput, colorInput, removeBtn, retakeBtn, status, file:null};
+  const entry = { slot, preview, partInput, colorInput, retakeBtn, removeBtn, status, file };
 
-  // handlers
-  fileInput.addEventListener('change', (e)=>{
-    const f = e.target.files && e.target.files[0];
-    entry.file = f || null;
-    if(f){
-      entry.preview.src = URL.createObjectURL(f);
-      entry.preview.style.display = 'block';
-      entry.status.textContent = '';
-    } else {
-      entry.preview.src = '';
-    }
-  });
-
+  // retake opens camera and replaces the file
   retakeBtn.addEventListener('click', ()=>{
-    fileInput.value = '';
-    entry.file = null;
-    entry.preview.src = '';
-    entry.partInput.value = '';
-    entry.colorInput.value = '';
-    entry.status.textContent = '';
+    openCameraForRetake(entry);
   });
 
+  // remove slot
   removeBtn.addEventListener('click', ()=>{
-    removeSlot(index);
+    removeEntry(entry);
   });
 
   return entry;
 }
 
-function addSlot(){
+function addSlotWithFile(file){
   if(slots.length >= maxSlots) return;
-  const idx = slots.length + 1;
-  const entry = createSlot(idx);
-  slots.push(entry);
-  photosEl.appendChild(entry.slot);
+  const entry = createSlotFromFile(file);
+  // prepend newest first
+  slots.unshift(entry);
+  if(photosEl.firstChild){
+    photosEl.insertBefore(entry.slot, photosEl.firstChild);
+  } else {
+    photosEl.appendChild(entry.slot);
+  }
+  // set dataset index
+  slots.forEach((s,i)=> s.slot.dataset.index = i+1);
   updateAddButton();
 }
 
-function removeSlot(idx){
-  // idx is 1-based index; find slot by its position
-  const pos = slots.findIndex(s=>s.slot.dataset.index==idx);
+function removeEntry(entry){
+  const pos = slots.indexOf(entry);
   if(pos>=0){
-    const entry = slots[pos];
+    if(entry.preview && entry.preview.src) URL.revokeObjectURL(entry.preview.src);
     photosEl.removeChild(entry.slot);
     slots.splice(pos,1);
-    // renumber remaining
     slots.forEach((s,i)=> s.slot.dataset.index = i+1);
   }
   updateAddButton();
 }
 
+function openCameraForNewSlot(){
+  if(slots.length >= maxSlots) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.capture = 'environment';
+  input.style.display = 'none';
+  document.body.appendChild(input);
+  input.addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(f) addSlotWithFile(f);
+    document.body.removeChild(input);
+  });
+  input.click();
+}
+
+function openCameraForRetake(entry){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.capture = 'environment';
+  input.style.display = 'none';
+  document.body.appendChild(input);
+  input.addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(f){
+      entry.file = f;
+      entry.preview.src = URL.createObjectURL(f);
+      entry.partInput.value = '';
+      entry.colorInput.value = '';
+      entry.status.textContent = '';
+    }
+    document.body.removeChild(input);
+  });
+  input.click();
+}
+
 function updateAddButton(){
   addPhotoBtn.disabled = slots.length >= maxSlots;
+  // show Process button only when there's at least one photo
+  processAllBtn.style.display = slots.length>0 ? '' : 'none';
 }
 
 function showResults(html){
@@ -140,76 +155,22 @@ function prettyJson(obj){
   try{return JSON.stringify(obj,null,2)}catch(e){return String(obj)}
 }
 
-// Try to extract piece and color suggestions from API response
+// Simple extractor: assume response follows documented format and use items[0].id
 function extractSuggestion(obj){
   const suggestions = {part:null,color:null,raw:obj};
-
-  // If response follows the documented structure, prefer items[0].id
-  if(obj && Array.isArray(obj.items) && obj.items.length>0){
-    const first = obj.items[0];
-    if(first && first.id){
-      suggestions.part = String(first.id);
-    }
-    // sometimes color info may be available in candidate colors (not present in the example)
-    if(first && first.color_id) suggestions.color = String(first.color_id);
-    // also try to find Bricklink external site URL and extract P= value
-    if(first && Array.isArray(first.external_sites)){
-      for(const site of first.external_sites){
-        if(site && site.name && site.name.toLowerCase().includes('bricklink') && site.url){
-          const m = String(site.url).match(/[?&]P=([^&]+)/i);
-          if(m){ suggestions.part = decodeURIComponent(m[1]); break; }
-        }
-      }
-    }
-  }
-
-  // Generic walk fallback for other shapes
-  function walk(x){
-    if(!x) return;
-    if(Array.isArray(x)){
-      for(const it of x) walk(it);
-    } else if(typeof x === 'object'){
-      for(const k of Object.keys(x)){
-        const v = x[k];
-        const key = k.toLowerCase();
-        if(!suggestions.part && (key.includes('bricklink') || key.includes('itemno') || key.includes('part') || key.includes('piece') || key.includes('item') || key=== 'id')){
-          if(typeof v === 'string' && v.trim()) suggestions.part = v.trim();
-          if(typeof v === 'number' && !suggestions.part) suggestions.part = String(v);
-        }
-        if(!suggestions.color && (key.includes('color') || key.includes('colour') || key.includes('colorid')|| key.includes('colourid'))){
-          if(typeof v === 'string' && v.trim()) suggestions.color = v.trim();
-          if(typeof v === 'number' && !suggestions.color) suggestions.color = String(v);
-        }
-        walk(v);
-      }
-    }
-  }
-
-  if(!suggestions.part || !suggestions.color) walk(obj);
-
-  // fallback: look for numeric-like tokens in strings
-  if(!suggestions.part){
-    const text = JSON.stringify(obj);
-    const m = text.match(/"itemNo"\s*:\s*"?([A-Za-z0-9-_.]+)"?/i) || text.match(/"partNo"\s*:\s*"?([A-Za-z0-9-_.]+)"?/i) || text.match(/"id"\s*:\s*"?([A-Za-z0-9-_.]+)"?/i);
-    if(m) suggestions.part = m[1];
-  }
+  if(!obj || !Array.isArray(obj.items) || obj.items.length===0) return suggestions;
+  const first = obj.items[0];
+  if(first && first.id) suggestions.part = String(first.id);
   return suggestions;
 }
 
 async function processAll(){
   resultsEl.innerHTML = '';
-  const endpoint = endpointInput.value.trim();
-  if(!endpoint){
-    showResults('<div class="muted">Please enter the Brickognize endpoint URL.</div>');
-    return;
-  }
+  const endpoint = proxyEndpoint; // call local proxy which holds the API key server-side
   if(slots.length===0){
     showResults('<div class="muted">Add at least one photo slot.</div>');
     return;
   }
-
-  const apiKey = apiKeyInput.value.trim();
-  const apiHeader = apiHeaderSelect.value;
 
   const allResults = [];
   for(let i=0;i<slots.length;i++){
@@ -224,11 +185,7 @@ async function processAll(){
       // Brickognize expects multipart files under field name 'query_image' (array) per OpenAPI
       fd.append('query_image', s.file);
 
-      const headers = {};
-      if(apiKey){
-        if(apiHeader === 'Authorization') headers['Authorization'] = 'Bearer ' + apiKey;
-        else headers['x-api-key'] = apiKey;
-      }
+      const headers = {}; // proxy will add API key header server-side
 
       const resp = await fetch(endpoint, {method:'POST', body:fd, headers});
       const data = await resp.json().catch(()=>({error:'non-json response'}));
@@ -260,11 +217,10 @@ async function processAll(){
     html += `</div>`;
   });
 
-  // Build Bricklink URL builder UI
-  html += `<div style="margin-top:12px;padding:10px;background:#fff;border-radius:8px">`;
-  html += `<h4>Bricklink "Appears In" URL</h4>`;
+  // Show results
+  showResults(html);
 
-  // create parameterized URL with current fields
+  // Build Bricklink URL at the top controls and show that container
   const params = new URLSearchParams();
   params.set('fromForm','Y');
   params.set('viewMulti','Y');
@@ -277,18 +233,34 @@ async function processAll(){
     params.set(`colorID${i+1}`, colorID);
   }
   params.set('in','S');
-
   const bricklinkUrl = 'https://www.bricklink.com/catalogItemIn.asp?' + params.toString();
-  html += `<div style="word-break:break-all"><input id='bricklinkUrl' type='text' value='${escapeHtml(bricklinkUrl)}' style='width:100%;padding:8px;border-radius:6px;border:1px solid #ddd'></div>`;
-  html += `<div style='margin-top:8px;display:flex;gap:8px'><a id='openBricklink' class='primary' href='${escapeHtml(bricklinkUrl)}' target='_blank' style='display:inline-block;padding:10px 12px;border-radius:8px;background:${getCssVar('--accent')};color:#fff;text-decoration:none'>Open Bricklink</a>`;
-  html += `<button id='rebuild' class='small'>Rebuild URL</button></div>`;
+  const bricklinkInput = document.getElementById('bricklinkUrlTop');
+  const openTop = document.getElementById('openBricklinkTop');
+  const containerTop = document.getElementById('bricklinkContainer');
+  if(bricklinkInput && openTop && containerTop){
+    bricklinkInput.value = bricklinkUrl;
+    openTop.href = bricklinkUrl;
+    containerTop.style.display = '';
+  }
+}
 
-  html += `</div>`;
+function escapeHtml(s){
+  if(s==null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
-  showResults(html);
+function getCssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name) || '#0066cc';
+}
 
-  // hook rebuild and update field
-  document.getElementById('rebuild').addEventListener('click', ()=>{
+addPhotoBtn.addEventListener('click', openCameraForNewSlot);
+processAllBtn.addEventListener('click', processAll);
+
+// rebuild button at top should rebuild URL from current fields
+const rebuildTopBtn = document.getElementById('rebuildTop');
+if(rebuildTopBtn){
+  rebuildTopBtn.addEventListener('click', ()=>{
+    // rebuild using same logic as after processing
     const params2 = new URLSearchParams();
     params2.set('fromForm','Y');
     params2.set('viewMulti','Y');
@@ -302,32 +274,18 @@ async function processAll(){
     }
     params2.set('in','S');
     const url2 = 'https://www.bricklink.com/catalogItemIn.asp?' + params2.toString();
-    const input = document.getElementById('bricklinkUrl');
-    const open = document.getElementById('openBricklink');
-    input.value = url2;
-    open.href = url2;
+    const bricklinkInput = document.getElementById('bricklinkUrlTop');
+    const openTop = document.getElementById('openBricklinkTop');
+    if(bricklinkInput && openTop){
+      bricklinkInput.value = url2;
+      openTop.href = url2;
+    }
   });
 }
 
-function escapeHtml(s){
-  if(s==null) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-
-function getCssVar(name){
-  return getComputedStyle(document.documentElement).getPropertyValue(name) || '#0066cc';
-}
-
-addPhotoBtn.addEventListener('click', addSlot);
-processAllBtn.addEventListener('click', processAll);
-
-// initial: create one slot
-addSlot();
-
-// allow up to 3 by default
-addSlot();
-
 // expose a helpful global for debugging
 window._slots = slots;
+// initialize UI state
+updateAddButton();
 
 // End of file
