@@ -1,0 +1,1069 @@
+[
+  {
+    "id": 1,
+    "name": "White",
+    "hex": "#F3F4EF"
+  },
+  {
+    "id": 11,
+    "name": "Black",
+    "hex": "#212121"
+  },
+  {
+    "id": 5,
+    "name": "Bright Red",
+    "hex": "#9C41B6"
+  },
+  {
+    "id": 3,
+    "name": "Bright Yellow",
+    "hex": "#71EB54"
+  },
+  {
+    "id": 86,
+    "name": "Medium Stone Grey",
+    "hex": "#B9B9B9"
+  },
+  {
+    "id": 85,
+    "name": "Dark Stone Grey",
+    "hex": "#7D7C78"
+  },
+  {
+    "id": 7,
+    "name": "Bright Blue",
+    "hex": "#3977C7"
+  },
+  {
+    "id": 2,
+    "name": "Brick Yellow",
+    "hex": "#EED9A4"
+  },
+  {
+    "id": 63,
+    "name": "Earth Blue",
+    "hex": "#234065"
+  },
+  {
+    "id": 88,
+    "name": "Reddish Brown",
+    "hex": "#7C442C"
+  },
+  {
+    "id": 4,
+    "name": "Bright Orange",
+    "hex": "#E96F01"
+  },
+  {
+    "id": 6,
+    "name": "Dark Green",
+    "hex": "#13A452"
+  },
+  {
+    "id": 90,
+    "name": "Light Nougat",
+    "hex": "#F7CFB4"
+  },
+  {
+    "id": 59,
+    "name": "New Dark Red",
+    "hex": "#83211F"
+  },
+  {
+    "id": 34,
+    "name": "Lime",
+    "hex": "#ECEEBD"
+  },
+  {
+    "id": 9,
+    "name": "Grey",
+    "hex": "#D4D2CD"
+  },
+  {
+    "id": 110,
+    "name": "Flame Yellowish Orange",
+    "hex": "#E99A3A"
+  },
+  {
+    "id": 150,
+    "name": "Medium Nougat",
+    "hex": "#D59459"
+  },
+  {
+    "id": 69,
+    "name": "Sand Yellow",
+    "hex": "#AD7118"
+  },
+  {
+    "id": 89,
+    "name": "Dark Purple",
+    "hex": "#7045BA"
+  },
+  {
+    "id": 156,
+    "name": "Medium Azure",
+    "hex": "#6FDCF3"
+  },
+  {
+    "id": 80,
+    "name": "Earth Green",
+    "hex": "#30533B"
+  },
+  {
+    "id": 36,
+    "name": "Bright Green",
+    "hex": "#10CB31"
+  },
+  {
+    "id": 153,
+    "name": "Dark Azure",
+    "hex": "#38AEEB"
+  },
+  {
+    "id": 68,
+    "name": "Dark Orange",
+    "hex": "#AC5112"
+  },
+  {
+    "id": 10,
+    "name": "Dark Grey",
+    "hex": "#948F84"
+  },
+  {
+    "id": 47,
+    "name": "Bright Purple",
+    "hex": "#FF8298"
+  },
+  {
+    "id": 39,
+    "name": "Bright Bluish Green",
+    "hex": "#C9CAE2"
+  },
+  {
+    "id": 120,
+    "name": "Dark Brown",
+    "hex": "#50372F"
+  },
+  {
+    "id": 42,
+    "name": "Medium Blue",
+    "hex": "#76A3C8"
+  },
+  {
+    "id": 104,
+    "name": "Bright Pink",
+    "hex": "#FCB1DB"
+  },
+  {
+    "id": 55,
+    "name": "Sand Blue",
+    "hex": "#868FAA"
+  },
+  {
+    "id": 48,
+    "name": "Sand Green",
+    "hex": "#98B69C"
+  },
+  {
+    "id": 71,
+    "name": "Magenta",
+    "hex": "#BA177E"
+  },
+  {
+    "id": 155,
+    "name": "Olive Green",
+    "hex": "#8FA05A"
+  },
+  {
+    "id": 103,
+    "name": "Cool Yellow",
+    "hex": "#FCEB82"
+  },
+  {
+    "id": 157,
+    "name": "Medium Lavender",
+    "hex": "#C38BD4"
+  },
+  {
+    "id": 105,
+    "name": "Light Royal Blue",
+    "hex": "#B5D6FF"
+  },
+  {
+    "id": 323,
+    "name": "Aqua",
+    "hex": "#B7C8BF"
+  },
+  {
+    "id": 8,
+    "name": "Earth Orange (Brown)"
+  },
+  {
+    "id": 154,
+    "name": "Lavender",
+    "hex": "#C38BD4"
+  },
+  {
+    "id": 28,
+    "name": "Nougat",
+    "hex": "#F7CFB4"
+  },
+  {
+    "id": 158,
+    "name": "Spring Yellowish Green",
+    "hex": "#DBED94"
+  },
+  {
+    "id": 220,
+    "name": "Vibrant Coral",
+    "hex": "#FF765C"
+  },
+  {
+    "id": 241,
+    "name": "Warm Tan",
+    "hex": "#FBC685"
+  },
+  {
+    "id": 167,
+    "name": "Reddish Orange",
+    "hex": "#FF4231"
+  },
+  {
+    "id": 236,
+    "name": "Neon Yellow",
+    "hex": "#FFD700"
+  },
+  {
+    "id": 24,
+    "name": "Bright Violet",
+    "hex": "#8320B7"
+  },
+  {
+    "id": 31,
+    "name": "Bright Yellowish Orange",
+    "hex": "#FFAC00"
+  },
+  {
+    "id": 37,
+    "name": "Medium Green",
+    "hex": "#91DF8C"
+  },
+  {
+    "id": 240,
+    "name": "Medium Brown",
+    "hex": "#A16C42"
+  },
+  {
+    "id": 33,
+    "name": "Light Yellow",
+    "hex": "#F8E469"
+  },
+  {
+    "id": 23,
+    "name": "Light Reddish Violet",
+    "hex": "#F5CDD6"
+  },
+  {
+    "id": 174,
+    "name": "Blue Violet",
+    "hex": "#5D67B4"
+  },
+  {
+    "id": 72,
+    "name": "Maersk Blue",
+    "hex": "#7DC1D8"
+  },
+  {
+    "id": 25,
+    "name": "Medium Red",
+    "hex": "#CE1D9B"
+  },
+  {
+    "id": 41,
+    "name": "Light Bluish Green",
+    "hex": "#B7C8BF"
+  },
+  {
+    "id": 43,
+    "name": "Bright Bluish Violet",
+    "hex": "#5525B7"
+  },
+  {
+    "id": 39,
+    "name": "Light Bluish Violet",
+    "hex": "#C9CAE2"
+  },
+  {
+    "id": 76,
+    "name": "Medium Lime",
+    "hex": "#DFE000"
+  },
+  {
+    "id": 116,
+    "name": "Medium Bluish Green",
+    "hex": "#AB9421"
+  },
+  {
+    "id": 38,
+    "name": "Light Green",
+    "hex": "#94E5AB"
+  },
+  {
+    "id": 99,
+    "name": "Light Stone Grey",
+    "hex": "#D7D8D3"
+  },
+  {
+    "id": 100,
+    "name": "Light Red",
+    "hex": "#3A2B82"
+  },
+  {
+    "id": 169,
+    "name": "Sienna",
+    "hex": "#EA8339"
+  },
+  {
+    "id": 29,
+    "name": "Light Orange Brown",
+    "hex": "#E6881D"
+  },
+  {
+    "id": 91,
+    "name": "Light Brown",
+    "hex": "#99663E"
+  },
+  {
+    "id": 58,
+    "name": "Sand Red",
+    "hex": "#C58D80"
+  },
+  {
+    "id": 97,
+    "name": "Royal Blue",
+    "hex": "#B5D6FF"
+  },
+  {
+    "id": 175,
+    "name": "Warm Pink",
+    "hex": "#F6C6BD"
+  },
+  {
+    "id": 87,
+    "name": "Dove Blue",
+    "hex": "#8AD4E1"
+  },
+  {
+    "id": 56,
+    "name": "Rose",
+    "hex": "#F2D3D1"
+  },
+  {
+    "id": 93,
+    "name": "Light Reddish Lilac"
+  },
+  {
+    "id": 49,
+    "name": "Light Grey",
+    "hex": "#D4D2CD"
+  },
+  {
+    "id": 168,
+    "name": "Umber",
+    "hex": "#FFE001"
+  },
+  {
+    "id": 54,
+    "name": "Sand Violet",
+    "hex": "#B5A1BA"
+  },
+  {
+    "id": 62,
+    "name": "Light Blue",
+    "hex": "#68BCC5"
+  },
+  {
+    "id": 32,
+    "name": "Medium Yellowish Orange",
+    "hex": "#FFBC36"
+  },
+  {
+    "id": 35,
+    "name": "Light Yellowish Green",
+    "hex": "#ECEEBD"
+  },
+  {
+    "id": 112,
+    "name": "Medium Bluish Violet",
+    "hex": "#9391E4"
+  },
+  {
+    "id": 94,
+    "name": "Pink",
+    "hex": "#F5CDD6"
+  },
+  {
+    "id": 227,
+    "name": "Clikits Lavender",
+    "hex": "#E0AAD9"
+  },
+  {
+    "id": 248,
+    "name": "Fabuland Lime",
+    "hex": "#ADD237"
+  },
+  {
+    "id": 173,
+    "name": "Ochre Yellow",
+    "hex": "#E5C230"
+  },
+  {
+    "id": 109,
+    "name": "Dark Royal Blue",
+    "hex": "#2032B0"
+  },
+  {
+    "id": 245,
+    "name": "Lilac",
+    "hex": "#B97AB1"
+  },
+  {
+    "id": 106,
+    "name": "Fabuland Brown",
+    "hex": "#B3694E"
+  },
+  {
+    "id": 231,
+    "name": "Dark Salmon",
+    "hex": "#FF6326"
+  },
+  {
+    "id": 27,
+    "name": "Rust",
+    "hex": "#B24817"
+  },
+  {
+    "id": 161,
+    "name": "Dark Yellow (Curry)"
+  },
+  {
+    "id": 225,
+    "name": "Dark Nougat",
+    "hex": "#CE7942"
+  },
+  {
+    "id": 171,
+    "name": "Lemon",
+    "hex": "#BDB573"
+  },
+  {
+    "id": 160,
+    "name": "Fabuland Orange",
+    "hex": "#EF9121"
+  },
+  {
+    "id": 247,
+    "name": "Little Robots Blue",
+    "hex": "#5DBFE4"
+  },
+  {
+    "id": 165,
+    "name": "Neon Orange",
+    "hex": "#FF4231"
+  },
+  {
+    "id": 172,
+    "name": "Warm Yellowish Orange",
+    "hex": "#FFD788"
+  },
+  {
+    "id": 96,
+    "name": "Very Light Orange",
+    "hex": "#FFDCA4"
+  },
+  {
+    "id": 166,
+    "name": "Neon Green",
+    "hex": "#C0F500"
+  },
+  {
+    "id": 242,
+    "name": "Dark Olive Green",
+    "hex": "#76753F"
+  },
+  {
+    "id": 246,
+    "name": "Light Lilac",
+    "hex": "#CDCCEE"
+  },
+  {
+    "id": 12,
+    "name": "Trans-Clear",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 13,
+    "name": "Trans-Brown",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 251,
+    "name": "Trans-Black",
+    "hex": "#939484"
+  },
+  {
+    "id": 17,
+    "name": "Trans-Red",
+    "hex": "#777777"
+  },
+  {
+    "id": 18,
+    "name": "Trans-Neon Orange",
+    "hex": "#9C0010"
+  },
+  {
+    "id": 182,
+    "name": "Trans-Orange",
+    "hex": "#E96F01"
+  },
+  {
+    "id": 164,
+    "name": "Trans-Light Orange",
+    "hex": "#E96F01"
+  },
+  {
+    "id": 121,
+    "name": "Trans-Neon Yellow",
+    "hex": "#E99A3A"
+  },
+  {
+    "id": 19,
+    "name": "Trans-Yellow",
+    "hex": "#FFD700"
+  },
+  {
+    "id": 16,
+    "name": "Trans-Neon Green",
+    "hex": "#EBF72D"
+  },
+  {
+    "id": 108,
+    "name": "Trans-Bright Green",
+    "hex": "#C0F500"
+  },
+  {
+    "id": 221,
+    "name": "Trans-Light Green",
+    "hex": "#10CB31"
+  },
+  {
+    "id": 226,
+    "name": "Trans-Light Bright Green",
+    "hex": "#94E5AB"
+  },
+  {
+    "id": 20,
+    "name": "Trans-Green",
+    "hex": "#71EB54"
+  },
+  {
+    "id": 14,
+    "name": "Trans-Dark Blue",
+    "hex": "#217625"
+  },
+  {
+    "id": 143,
+    "name": "Trans-Medium Blue",
+    "hex": "#4C7D89"
+  },
+  {
+    "id": 15,
+    "name": "Trans-Light Blue",
+    "hex": "#76A3C8"
+  },
+  {
+    "id": 113,
+    "name": "Trans-Aqua",
+    "hex": "#68BCC5"
+  },
+  {
+    "id": 114,
+    "name": "Trans-Light Purple",
+    "hex": "#B7C8BF"
+  },
+  {
+    "id": 234,
+    "name": "Trans-Medium Purple",
+    "hex": "#B97AB1"
+  },
+  {
+    "id": 51,
+    "name": "Trans-Purple",
+    "hex": "#9C41B6"
+  },
+  {
+    "id": 50,
+    "name": "Trans-Dark Pink",
+    "hex": "#5525B7"
+  },
+  {
+    "id": 107,
+    "name": "Trans-Pink",
+    "hex": "#CE1D9B"
+  },
+  {
+    "id": 21,
+    "name": "Chrome Gold",
+    "hex": "#F1F2E1"
+  },
+  {
+    "id": 22,
+    "name": "Chrome Silver",
+    "hex": "#F1F2E1"
+  },
+  {
+    "id": 57,
+    "name": "Chrome Antique Brass",
+    "hex": "#DCDCDC"
+  },
+  {
+    "id": 122,
+    "name": "Chrome Black",
+    "hex": "#645A4C"
+  },
+  {
+    "id": 52,
+    "name": "Chrome Blue",
+    "hex": "#544E4F"
+  },
+  {
+    "id": 64,
+    "name": "Chrome Green",
+    "hex": "#5C66A4"
+  },
+  {
+    "id": 82,
+    "name": "Chrome Pink",
+    "hex": "#3CB371"
+  },
+  {
+    "id": 83,
+    "name": "Pearl White",
+    "hex": "#FFFFFF"
+  },
+  {
+    "id": 119,
+    "name": "Pearl Very Light Gray",
+    "hex": "#FFFFFF"
+  },
+  {
+    "id": 66,
+    "name": "Pearl Light Gray",
+    "hex": "#D4D2CD"
+  },
+  {
+    "id": 95,
+    "name": "Flat Silver",
+    "hex": "#ACB7C0"
+  },
+  {
+    "id": 239,
+    "name": "Bionicle Silver",
+    "hex": "#8D949C"
+  },
+  {
+    "id": 77,
+    "name": "Pearl Dark Gray",
+    "hex": "#A59287"
+  },
+  {
+    "id": 244,
+    "name": "Pearl Black",
+    "hex": "#666660"
+  },
+  {
+    "id": 73,
+    "name": "Pearl Light Gold",
+    "hex": "#E7AE5A"
+  },
+  {
+    "id": 115,
+    "name": "Pearl Gold",
+    "hex": "#E7AE5A"
+  },
+  {
+    "id": 235,
+    "name": "Reddish Gold",
+    "hex": "#E79E1D"
+  },
+  {
+    "id": 238,
+    "name": "Bionicle Gold",
+    "hex": "#E7891B"
+  },
+  {
+    "id": 81,
+    "name": "Flat Dark Gold",
+    "hex": "#B9752F"
+  },
+  {
+    "id": 249,
+    "name": "Reddish Copper",
+    "hex": "#AD7118"
+  },
+  {
+    "id": 84,
+    "name": "Copper",
+    "hex": "#D06926"
+  },
+  {
+    "id": 237,
+    "name": "Bionicle Copper",
+    "hex": "#AC6D52"
+  },
+  {
+    "id": 255,
+    "name": "Pearl Brown",
+    "hex": "#985750"
+  },
+  {
+    "id": 252,
+    "name": "Pearl Red",
+    "hex": "#815542"
+  },
+  {
+    "id": 253,
+    "name": "Pearl Green",
+    "hex": "#E54952"
+  },
+  {
+    "id": 254,
+    "name": "Pearl Blue",
+    "hex": "#13A452"
+  },
+  {
+    "id": 78,
+    "name": "Pearl Sand Blue",
+    "hex": "#3977C7"
+  },
+  {
+    "id": 243,
+    "name": "Pearl Sand Purple",
+    "hex": "#868FAA"
+  },
+  {
+    "id": 228,
+    "name": "Satin Trans-Clear",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 229,
+    "name": "Satin Trans-Brown",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 170,
+    "name": "Satin Trans-Yellow",
+    "hex": "#939484"
+  },
+  {
+    "id": 233,
+    "name": "Satin Trans-Bright Green",
+    "hex": "#EBF72D"
+  },
+  {
+    "id": 223,
+    "name": "Satin Trans-Light Blue",
+    "hex": "#7FE15B"
+  },
+  {
+    "id": 232,
+    "name": "Satin Trans-Dark Blue",
+    "hex": "#68BCC5"
+  },
+  {
+    "id": 230,
+    "name": "Satin Trans-Purple",
+    "hex": "#1552E2"
+  },
+  {
+    "id": 224,
+    "name": "Satin Trans-Dark Pink",
+    "hex": "#8320B7"
+  },
+  {
+    "id": 67,
+    "name": "Metallic Silver",
+    "hex": "#C0C0C0"
+  },
+  {
+    "id": 70,
+    "name": "Metallic Green",
+    "hex": "#C0C0C0"
+  },
+  {
+    "id": 65,
+    "name": "Metallic Gold",
+    "hex": "#BDB573"
+  },
+  {
+    "id": 250,
+    "name": "Metallic Copper",
+    "hex": "#B8860B"
+  },
+  {
+    "id": 60,
+    "name": "Milky White",
+    "hex": "#D4D3DD"
+  },
+  {
+    "id": 159,
+    "name": "Glow In Dark White",
+    "hex": "#D4D3DD"
+  },
+  {
+    "id": 46,
+    "name": "Glow In Dark Opaque",
+    "hex": "#D9D9D9"
+  },
+  {
+    "id": 118,
+    "name": "Glow In Dark Trans",
+    "hex": "#D4D5C9"
+  },
+  {
+    "id": 101,
+    "name": "Glitter Trans-Clear",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 222,
+    "name": "Glitter Trans-Orange",
+    "hex": "#EEEEEE"
+  },
+  {
+    "id": 163,
+    "name": "Glitter Trans-Neon Green",
+    "hex": "#D04010"
+  },
+  {
+    "id": 162,
+    "name": "Glitter Trans-Light Blue",
+    "hex": "#C0F500"
+  },
+  {
+    "id": 102,
+    "name": "Glitter Trans-Purple",
+    "hex": "#68BCC5"
+  },
+  {
+    "id": 100,
+    "name": "Glitter Trans-Dark Pink",
+    "hex": "#3A2B82"
+  },
+  {
+    "id": 111,
+    "name": "Speckle Black-Silver",
+    "hex": "#7C7E7C"
+  },
+  {
+    "id": 151,
+    "name": "Speckle Black-Gold",
+    "hex": "#7C7E7C"
+  },
+  {
+    "id": 116,
+    "name": "Speckle Black-Copper",
+    "hex": "#AB9421"
+  },
+  {
+    "id": 117,
+    "name": "Speckle DBGray-Silver",
+    "hex": "#5F4E47"
+  },
+  {
+    "id": 123,
+    "name": "Mx White",
+    "hex": "#F2EDE5"
+  },
+  {
+    "id": 211,
+    "name": "Mx Foil Light Gray",
+    "hex": "#F2EDE5"
+  },
+  {
+    "id": 125,
+    "name": "Mx Light Gray",
+    "hex": "#D1CDBD"
+  },
+  {
+    "id": 124,
+    "name": "Mx Light Bluish Gray",
+    "hex": "#C6C8C3"
+  },
+  {
+    "id": 127,
+    "name": "Mx Tile Gray",
+    "hex": "#BDBDB8"
+  },
+  {
+    "id": 210,
+    "name": "Mx Foil Dark Gray",
+    "hex": "#A19A8F"
+  },
+  {
+    "id": 126,
+    "name": "Mx Charcoal Gray",
+    "hex": "#948F84"
+  },
+  {
+    "id": 128,
+    "name": "Mx Black",
+    "hex": "#534E4A"
+  },
+  {
+    "id": 217,
+    "name": "Mx Foil Red",
+    "hex": "#322D29"
+  },
+  {
+    "id": 129,
+    "name": "Mx Red",
+    "hex": "#BB5D51"
+  },
+  {
+    "id": 130,
+    "name": "Mx Pink Red",
+    "hex": "#E04F32"
+  },
+  {
+    "id": 131,
+    "name": "Mx Tile Brown",
+    "hex": "#FB9392"
+  },
+  {
+    "id": 132,
+    "name": "Mx Brown",
+    "hex": "#5A4238"
+  },
+  {
+    "id": 134,
+    "name": "Mx Terracotta",
+    "hex": "#9C7C4F"
+  },
+  {
+    "id": 133,
+    "name": "Mx Buff",
+    "hex": "#B66A4B"
+  },
+  {
+    "id": 135,
+    "name": "Mx Orange",
+    "hex": "#EED9A4"
+  },
+  {
+    "id": 219,
+    "name": "Mx Foil Orange",
+    "hex": "#F58D26"
+  },
+  {
+    "id": 136,
+    "name": "Mx Light Orange",
+    "hex": "#FB9D2B"
+  },
+  {
+    "id": 138,
+    "name": "Mx Ochre Yellow",
+    "hex": "#FFB647"
+  },
+  {
+    "id": 139,
+    "name": "Mx Lemon",
+    "hex": "#E5C230"
+  },
+  {
+    "id": 137,
+    "name": "Mx Light Yellow",
+    "hex": "#F1E145"
+  },
+  {
+    "id": 218,
+    "name": "Mx Foil Yellow",
+    "hex": "#F8E469"
+  },
+  {
+    "id": 141,
+    "name": "Mx Pastel Green",
+    "hex": "#FFEE77"
+  },
+  {
+    "id": 213,
+    "name": "Mx Foil Light Green",
+    "hex": "#B1D52C"
+  },
+  {
+    "id": 140,
+    "name": "Mx Olive Green",
+    "hex": "#B3C068"
+  },
+  {
+    "id": 212,
+    "name": "Mx Foil Dark Green",
+    "hex": "#8FA05A"
+  },
+  {
+    "id": 142,
+    "name": "Mx Aqua Green",
+    "hex": "#5E734E"
+  },
+  {
+    "id": 215,
+    "name": "Mx Foil Light Blue",
+    "hex": "#75DBB6"
+  },
+  {
+    "id": 214,
+    "name": "Mx Foil Dark Blue",
+    "hex": "#83A7A9"
+  },
+  {
+    "id": 146,
+    "name": "Mx Teal Blue",
+    "hex": "#4B8AA4"
+  },
+  {
+    "id": 143,
+    "name": "Mx Tile Blue",
+    "hex": "#4C7D89"
+  },
+  {
+    "id": 144,
+    "name": "Mx Medium Blue",
+    "hex": "#0046A5"
+  },
+  {
+    "id": 145,
+    "name": "Mx Pastel Blue",
+    "hex": "#75A2CC"
+  },
+  {
+    "id": 216,
+    "name": "Mx Foil Violet",
+    "hex": "#7DC1D8"
+  },
+  {
+    "id": 147,
+    "name": "Mx Violet",
+    "hex": "#8B6E82"
+  },
+  {
+    "id": 148,
+    "name": "Mx Pink",
+    "hex": "#BE9BC5"
+  },
+  {
+    "id": 149,
+    "name": "Mx Clear",
+    "hex": "#EDA1AE"
+  }
+]

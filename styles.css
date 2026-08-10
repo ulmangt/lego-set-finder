@@ -23,4 +23,14 @@ button.ghost{background:transparent}
 .results{margin-top:12px}
 .result-json{white-space:pre-wrap;background:#111;color:#eee;padding:10px;border-radius:8px;max-height:300px;overflow:auto}
 .footer{margin-top:18px;font-size:0.9rem}
+
+/* subtle slide-in animation for new photos */
+@keyframes slotEnter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.slot-enter {
+  animation: slotEnter 220ms ease forwards;
+}
+
 @media (max-width:520px){.slot{flex-direction:column;align-items:stretch}.preview{width:100%;height:180px}}

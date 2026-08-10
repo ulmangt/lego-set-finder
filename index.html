@@ -8,20 +8,22 @@
 </head>
 <body>
   <main class="container">
+
     <h1>Set Finder</h1>
     <p class="muted">Take 1–3 photos of individual LEGO pieces. The app will query Brickognize to identify piece & color IDs, then build a Bricklink "Appears In" URL so you can view sets that contain all pieces.</p>
 
+    <!-- Bricklink result area shown at top after processing; placed between header and controls -->
+    <div id="bricklinkTopContainer" style="display:none;margin-bottom:12px">
+      <input id="bricklinkUrlTop" type="text" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd" readonly>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <a id="openBricklinkTop" class="primary" href="#" target="_blank" style="display:inline-block;padding:10px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none">Open Bricklink</a>
+        <button id="rebuildTop" class="small">Rebuild URL</button>
+      </div>
+    </div>
 
     <div class="controls">
       <button id="addPhoto">Add Photo</button>
       <button id="processAll" class="primary">Process All with Brickognize</button>
-      <div id="bricklinkContainer" style="display:none;margin-left:12px;min-width:200px;flex:1">
-        <input id="bricklinkUrlTop" type="text" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd" readonly>
-        <div style="margin-top:8px;display:flex;gap:8px">
-          <a id="openBricklinkTop" class="primary" href="#" target="_blank" style="display:inline-block;padding:10px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none">Open Bricklink</a>
-          <button id="rebuildTop" class="small">Rebuild URL</button>
-        </div>
-      </div>
     </div>
 
     <section id="photos" class="photos">
